@@ -123,6 +123,18 @@ body {
     font-size: 1rem;
 }
 
+.lista td:first-child, .lista th:first-child {
+    text-align: center;
+    width: 44px;
+}
+
+.lista input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #6366f1;
+    cursor: pointer;
+}
+
 .lista th {
     background: #6366f1;
     color: #fff;

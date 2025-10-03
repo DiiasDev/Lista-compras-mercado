@@ -73,7 +73,8 @@ class Itens {
 
                 const itemAtualizado = {
                     item: item,
-                    quantidade: quantidade
+                    quantidade: quantidade,
+                    pego: false // novo campo para o checkbox
                 }
 
                 if (this.listaDeCompras.some(obj => obj.item.toLowerCase() === itemAtualizado.item.toLowerCase())) {
@@ -119,7 +120,6 @@ class Itens {
             const table = document.querySelector(".table");
             const divMensagem = document.getElementById("divMensagem");
 
-            // Limpa a tabela antes de qualquer coisa
             table.innerHTML = "";
             table.classList.add("lista");
 
@@ -127,16 +127,16 @@ class Itens {
 
             if (!listaLocal.length) {
                 divMensagem.innerHTML = `Lista Vazia, adicione um item a lista.`;
-                table.innerHTML = ""; // Garante que a tabela não aparece
+                table.innerHTML = "";
                 return;
             } else {
                 divMensagem.innerHTML = "";
             }
 
-            // Renderiza a tabela apenas se houver itens
+            // Cabeçalho com coluna extra "Pegou?"
             const thead = document.createElement("thead");
             const trHead = document.createElement("tr");
-            ["Item", "Quantidade", "Excluir"].forEach(titulo => {
+            ["Pegou?", "Item", "Quantidade", "Excluir"].forEach(titulo => {
                 const th = document.createElement("th");
                 th.textContent = titulo;
                 trHead.appendChild(th);
@@ -146,15 +146,31 @@ class Itens {
 
             const tb = document.createElement("tbody");
 
-            listaLocal.forEach(({ item, quantidade }, index) => {
+            listaLocal.forEach(({ item, quantidade, pego }, index) => {
                 const tr = document.createElement("tr");
+
+                // Checkbox "Pegou?"
+                const tdCheck = document.createElement("td");
+                const check = document.createElement("input");
+                check.type = "checkbox";
+                check.checked = !!pego;
+                check.onclick = () => {
+                    this.listaDeCompras[index].pego = check.checked;
+                    localStorage.setItem("lista", JSON.stringify(this.listaDeCompras));
+                    // Opcional: pode adicionar uma classe para riscar o texto
+                    this.exibeItensLista();
+                };
+                tdCheck.appendChild(check);
+                tr.appendChild(tdCheck);
 
                 const tdItem = document.createElement("td");
                 tdItem.textContent = item;
+                if (pego) tdItem.style.textDecoration = "line-through";
                 tr.appendChild(tdItem);
 
                 const tdQuantidade = document.createElement("td");
                 tdQuantidade.textContent = quantidade;
+                if (pego) tdQuantidade.style.textDecoration = "line-through";
                 tr.appendChild(tdQuantidade);
 
                 const tdExcluir = document.createElement("td");
