@@ -267,7 +267,7 @@ footer hr {
     padding: 12px 14px;
     border: 1.5px solid #e0e7ff;
     border-radius: 8px;
-    font-size: 1.08rem;
+    font-size: 16px; /* Evita zoom no mobile */
     outline: none;
     transition: border 0.2s, background 0.2s;
     margin-bottom: 8px;
@@ -427,7 +427,7 @@ footer hr {
         margin-bottom: 6px;
     }
     .container-modal input[type="text"] {
-        font-size: 0.93rem;
+        font-size: 16px; /* Evita zoom no mobile */
         padding: 8px 6px;
         border-radius: 6px;
         margin-bottom: 6px;
