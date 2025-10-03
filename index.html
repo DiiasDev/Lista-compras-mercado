@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="main-content-center">
+        <div class="container">
+            <div class="title">
+                <h2>Bem vindo(a) a lista de compras</h2>
+            </div>
+
+            <div class="descricao" style="text-align:center; color:#555; font-size:1.08rem;">
+                <p>
+                    Organize suas compras de mercado de forma prática e eficiente.<br>
+                    Adicione, visualize e limpe sua lista conforme sua necessidade.
+                </p>
+            </div>
+
+            <div class="instrucoes" style="background:#eef2ff; border-radius:8px; padding:14px 18px; margin-bottom:10px; color:#444;">
+                <strong>Como usar:</strong>
+                <ul style="margin:8px 0 0 18px; padding:0; font-size:0.98rem;">
+                    <li>Clique em <b>Adicionar item a lista</b> para inserir um novo produto.</li>
+                    <li>Veja todos os itens adicionados na tabela abaixo.</li>
+                    <li>Para começar do zero, clique em <b>Limpar Lista</b>.</li>
+                </ul>
+            </div>
+
+            <div class="buttons">
+                <div class="container-adicionar-item">
+                    <button id="adicionar-item">Adicionar item a lista</button>
+                </div>
+
+                <div class="container-limpar-lista">
+                    <button id="limpar-lista">Limpar Lista</button>
+                </div>
+            </div>
+
+            <div class="divMensagem" id="divMensagem">
+
+            </div>
+
+            <div class="container-lista">
+                <table class="table">
+                    <!-- Cabeçalho será criado dinamicamente pelo JS -->
+                </table>
+            </div>
+
+            <div class="modal" id="modal-item">
+                <div class="container-modal">
+                      <span id="closeModal" class="close">&times;</span>
+                      <h3>Adicinar Item</h3>
+                      <label for="">Item:</label>
+                      <input type="text" placeholder="Nescau" id="item">
+                      <label for="">Quantidade:</label>
+                      <input type="text" placeholder="2" id="quantidade">
+                      <button class="enviar-item" id="adiciona">Adicionar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <hr>
+        <span> &copy; 2025 DiiasDev - &copy; Júlinha sempre muito feia</span>
+    </footer>
+
+    <script type="module">
+        import Itens from "./js/main.js"
+        new Itens();
+    </script>
+</body>
+
+</html>
